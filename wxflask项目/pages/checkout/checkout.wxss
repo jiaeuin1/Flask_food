@@ -1,0 +1,321 @@
+/* pages/checkout/checkout.wxss */
+page {
+    background-color: #f5f5f5;
+    padding-bottom: 120rpx;
+  }
+  
+  .checkout-container {
+    padding: 20rpx;
+  }
+  
+  /* 通用部分样式 */
+  .section {
+    background-color: #fff;
+    border-radius: 12rpx;
+    margin-bottom: 20rpx;
+    padding: 30rpx;
+    box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+  }
+  
+  .section-title {
+    font-size: 30rpx;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 20rpx;
+    position: relative;
+    padding-left: 20rpx;
+  }
+  
+  .section-title::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 6rpx;
+    height: 30rpx;
+    width: 8rpx;
+    background-color: #e54847;
+    border-radius: 4rpx;
+  }
+  
+  /* 地址部分样式 */
+  .address-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .address-info {
+    flex: 1;
+  }
+  
+  .address-name-phone {
+    margin-bottom: 10rpx;
+  }
+  
+  .address-name {
+    font-size: 30rpx;
+    font-weight: bold;
+    color: #333;
+    margin-right: 20rpx;
+  }
+  
+  .address-phone {
+    font-size: 28rpx;
+    color: #666;
+  }
+  
+  .address-detail {
+    font-size: 28rpx;
+    color: #666;
+    line-height: 1.4;
+  }
+  
+  .address-arrow {
+    color: #999;
+    font-size: 32rpx;
+    margin-left: 20rpx;
+  }
+  
+  .no-address {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #999;
+    font-size: 28rpx;
+  }
+  
+  /* 订单商品部分样式 */
+  .order-items {
+    max-height: 600rpx;
+    overflow-y: auto;
+  }
+  
+  .order-item {
+    display: flex;
+    padding: 20rpx 0;
+    border-bottom: 1rpx solid #f0f0f0;
+  }
+  
+  .order-item:last-child {
+    border-bottom: none;
+  }
+  
+  .item-image {
+    width: 120rpx;
+    height: 120rpx;
+    border-radius: 8rpx;
+    margin-right: 20rpx;
+  }
+  
+  .item-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  
+  .item-name {
+    font-size: 28rpx;
+    color: #333;
+    margin-bottom: 10rpx;
+  }
+  
+  .item-price-count {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .item-price {
+    font-size: 28rpx;
+    color: #e54847;
+    font-weight: bold;
+  }
+  
+  .item-count {
+    font-size: 26rpx;
+    color: #999;
+  }
+  
+  /* 用餐方式部分样式 */
+  .dining-options {
+    display: flex;
+  }
+  
+  .dining-option {
+    display: flex;
+    align-items: center;
+    margin-right: 60rpx;
+    padding: 10rpx 0;
+  }
+  
+  .option-radio {
+    width: 36rpx;
+    height: 36rpx;
+    border-radius: 50%;
+    border: 1rpx solid #ddd;
+    margin-right: 10rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .radio-inner {
+    width: 20rpx;
+    height: 20rpx;
+    border-radius: 50%;
+    background-color: #e54847;
+  }
+  
+  .dining-option.active {
+    color: #e54847;
+  }
+  
+  .dining-option.active .option-radio {
+    border-color: #e54847;
+  }
+  
+  /* 桌号/取餐号部分样式 */
+  .input-row {
+    display: flex;
+    align-items: center;
+  }
+  
+  .table-input {
+    flex: 1;
+    height: 80rpx;
+    border: 1rpx solid #eee;
+    border-radius: 8rpx;
+    padding: 0 20rpx;
+    font-size: 28rpx;
+  }
+  
+  /* 用餐人数部分样式 */
+  .customer-count {
+    display: flex;
+    align-items: center;
+    height: 80rpx;
+  }
+  
+  .count-btn {
+    width: 80rpx;
+    height: 80rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f5f5f5;
+    border-radius: 8rpx;
+    font-size: 36rpx;
+    color: #333;
+  }
+  
+  .count-btn.disabled {
+    color: #ccc;
+  }
+  
+  .count-input {
+    width: 100rpx;
+    height: 80rpx;
+    text-align: center;
+    font-size: 32rpx;
+    margin: 0 20rpx;
+  }
+  
+  /* 备注部分样式 */
+  .remark-input {
+    position: relative;
+    border: 1rpx solid #eee;
+    border-radius: 8rpx;
+    padding: 20rpx;
+  }
+  
+  .remark-input textarea {
+    width: 100%;
+    height: 150rpx;
+    font-size: 28rpx;
+  }
+  
+  .remark-count {
+    position: absolute;
+    bottom: 10rpx;
+    right: 20rpx;
+    font-size: 24rpx;
+    color: #999;
+  }
+  
+  /* 费用明细部分样式 */
+  .cost-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15rpx;
+    font-size: 28rpx;
+    color: #666;
+  }
+  
+  .cost-total {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20rpx;
+    padding-top: 20rpx;
+    border-top: 1rpx solid #f0f0f0;
+    font-size: 30rpx;
+    color: #333;
+  }
+  
+  .total-price {
+    color: #e54847;
+    font-weight: bold;
+  }
+  
+  /* 底部提交栏样式 */
+  .submit-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100rpx;
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.1);
+    z-index: 100;
+  }
+  
+  .submit-price {
+    flex: 1;
+    padding-left: 30rpx;
+    font-size: 28rpx;
+    color: #333;
+  }
+  
+  .price-symbol {
+    font-size: 24rpx;
+    color: #e54847;
+  }
+  
+  .price-value {
+    font-size: 36rpx;
+    font-weight: bold;
+    color: #e54847;
+  }
+  
+  .submit-btn {
+    width: 240rpx;
+    height: 100%;
+    background-color: #e54847;
+    color: #fff;
+    font-size: 32rpx;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 0;
+  }
+  
+  .submit-btn.loading {
+    background-color: #f78989;
+  }
+  
+  button::after {
+    border: none;
+  }

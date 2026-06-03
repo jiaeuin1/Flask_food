@@ -1,0 +1,102 @@
+<view class="page-wrap">
+
+    <!-- 封面图 -->
+<image src="{{foodDetailsInfo.main_image}}" mode="aspectFill" class="dish-cover"/>
+
+<!-- 菜品信息区域 -->
+<view class="info-container">
+  <view class="price-row">
+    <text class="price">¥{{foodDetailsInfo.price}}</text>
+    <view class="sale-info">
+      <text>已售{{foodDetailsInfo.total_count}}份</text>
+      <text>好评率{{100}}%</text>
+    </view>
+  </view>
+  
+  <text class="name">{{foodDetailsInfo.name}}</text>
+  
+  <!-- 小标签 -->
+  <view class="description">
+    <text>{{foodDetailsInfo.tags || '暂无描述'}}</text>
+  </view>
+  
+  <!-- 数量选择器 -->
+  <view class="quantity-selector">
+    <text class="section-title">数量</text>
+    <view class="counter">
+      <button size="mini" bindtap="decreaseQuantity" disabled="{{count <= 1}}">-</button>
+      <text class="count">{{count}}</text>
+      <button size="mini" bindtap="increaseQuantity">+</button>
+    </view>
+  </view>
+  
+  <!-- 富文本详情 --> 
+  <view class="detail-section">
+    <text class="section-title">商品详情</text>
+    <rich-text nodes="{{foodDetailsInfo.summary}}" />
+  </view>
+</view>
+
+
+<!-- 用户评论区域 -->
+<view class="review-section">
+  <view class="section-header">
+    <text class="section-title">用户评价({{foodDetailsInfo.comment_count}})</text>
+  </view>
+  
+  <!-- 评论列表 -->
+  <view class="review-list" wx:if="{{reviews.length !== 0}}">
+    <block   wx:for="{{reviews}}" wx:key="id">
+      <view class="review-item">
+        <view class="user-info">
+          <!-- <image src="{{item.userAvatar}}" class="avatar" /> -->
+          <view>
+            <text class="username">{{item.nickname}}</text>
+            <view class="stars" style="--rating: 5;"></view>
+            <!-- <text class="text">{{item.content}}</text> -->
+          </view>
+        </view>
+
+        <view class="review-content">
+          <text class="text">{{item.content}}</text>
+          <view class="review-time">{{item.createTime}}</view>
+        </view>
+
+        
+        <!-- 评论图片 -->
+        <!-- <view class="review-images" wx:if="{{item.images.length > 0}}">
+          <block wx:for="{{item.images}}" wx:key="index">
+            <image 
+              src="{{item}}" 
+              mode="aspectFill" 
+              class="image" 
+              bindtap="previewImage" 
+              data-url="{{item}}" 
+              data-imgs="{{JSON.stringify(item.images)}}"
+            />
+          </block>
+        </view> -->
+        
+      </view> 
+    </block>
+
+    <!-- 查看更多按钮 -->
+    <view class="view-more" bindtap="viewAllReviews" wx:if="{{reviews.length < reviewStats.total}}">
+      <text>查看更多评论</text>
+      <!-- <image src="/images/icon-right-arrow.png" class="arrow" /> -->
+    </view>
+  </view>
+
+  <view wx:else>没有更多评论哇~</view>
+</view>
+
+<!-- 底部操作栏 -->
+<view class="footer">
+  <view class="action-btn" bindtap="toggleFavorite">
+    <image src="{{isFavorite ? '/images/favorite-active.png' : '/images/favorite.png'}}" class="fav-icon" />
+    <text>{{isFavorite ? '已收藏' : '收藏'}}</text>
+  </view>
+  <button class="cart-btn" bindtap="addToCart">加入购物车 ¥{{totalPrice}}</button>
+</view>
+
+</view>

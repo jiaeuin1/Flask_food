@@ -1,0 +1,96 @@
+<!-- pages/checkout/checkout.wxml -->
+<view class="checkout-container">
+  <!-- 订单商品 -->
+  <view class="section order-section">
+    <view class="section-title">订单商品</view>
+    <view class="order-items">
+      <view class="order-item" wx:for="{{cartList}}" wx:key="food_id">
+        <image class="item-image" src="{{item.pic_url}}" mode="aspectFill"></image>
+        <view class="item-info">
+          <view class="item-name">{{item.name}}</view>
+          <view class="item-price-count">
+            <text class="item-price">¥{{item.price}}</text>
+            <text class="item-count">x{{item.count}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 用餐方式 -->
+  <view class="section dining-section">
+    <view class="section-title">用餐方式</view>
+    <view class="dining-options">
+      <view class="dining-option {{diningMethod === 'dine_in' ? 'active' : ''}}" 
+            bindtap="selectDiningMethod" data-method="dine_in">
+        <view class="option-radio">
+          <view class="radio-inner" wx:if="{{diningMethod === 'dine_in'}}"></view>
+        </view>
+        <text>堂食</text>
+      </view>
+      <view class="dining-option {{diningMethod === 'takeout' ? 'active' : ''}}" 
+            bindtap="selectDiningMethod" data-method="takeout">
+        <view class="option-radio">
+          <view class="radio-inner" wx:if="{{diningMethod === 'takeout'}}"></view>
+        </view>
+        <text>到店自取</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 桌号/取餐号 -->
+  <view class="section table-section">
+    <view class="section-title">{{diningMethod === 'dine_in' ? '桌号' : '取餐号'}}</view>
+    <view class="input-row">
+      <input class="table-input" type="text" placeholder="请输入{{diningMethod === 'dine_in' ? '桌号' : '取餐号'}}（如：A01）" 
+             value="{{tableNumber}}" bindinput="inputTableNumber" />
+    </view>
+  </view>
+  
+  <!-- 用餐人数 -->
+  <view class="section customer-section" wx:if="{{diningMethod === 'dine_in'}}">
+    <view class="section-title">用餐人数</view>
+    <view class="customer-count">
+      <view class="count-btn {{customerCount <= 1 ? 'disabled' : ''}}" bindtap="decreaseCustomerCount">-</view>
+      <input class="count-input" type="number" value="{{customerCount}}" bindinput="inputCustomerCount" />
+      <view class="count-btn" bindtap="increaseCustomerCount">+</view>
+    </view>
+  </view>
+  
+  <!-- 备注 -->
+  <view class="section remark-section">
+    <view class="section-title">订单备注</view>
+    <view class="remark-input">
+      <textarea placeholder="请输入备注信息（选填）" bindinput="inputRemark" value="{{remark}}" maxlength="100"></textarea>
+      <view class="remark-count">{{remark.length}}/100</view>
+    </view>
+  </view>
+  
+  <!-- 费用明细 -->
+  <view class="section cost-section">
+    <view class="cost-item">
+      <text>商品金额</text>
+      <text>¥{{productTotal}}</text>
+    </view>
+    <view class="cost-item" wx:if="{{diningMethod === 'takeout'}}">
+      <text>打包费用</text>
+      <text>¥{{packagingFee}}</text>
+    </view>
+    <view class="cost-total">
+      <text>合计</text>
+      <text class="total-price">¥{{totalPrice}}</text>
+    </view>
+  </view>
+</view>
+
+<!-- 底部提交栏 -->
+<view class="submit-bar">
+  <view class="submit-price">
+    <text>合计：</text>
+    <text class="price-symbol">¥</text>
+    <text class="price-value">{{totalPrice}}</text>
+  </view>
+  <button class="submit-btn {{submitLoading ? 'loading' : ''}}" bindtap="submitOrder" disabled="{{submitLoading}}">
+    {{submitLoading ? '提交中...' : '提交订单'}}
+  </button>
+</view>

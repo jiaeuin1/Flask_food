@@ -1,0 +1,133 @@
+<swiper class="myswiper" autoplay="{{true}}" indicator-dots="{{true}}" circular="{{true}}">
+    <swiper-item wx:for="{{banner_list}}" wx:key="id">
+        <image src="{{item.pic_url}}" mode=""/>
+    </swiper-item>
+</swiper>
+
+<!-- 分类和菜品 -->
+<view class="food-container">
+<!-- 左侧分类列表 -->
+  <scroll-view scroll-y="true" class="category-sidebar">
+    <view 
+    class="sidebar-item {{currentCategoryId == item.id ? 'active':''}}" 
+    wx:for="{{cat_list}}" 
+    bind:tap="onCategoryTap"
+    data-id="{{item.id}}"
+    wx:key="id"
+    >
+    <!-- 使用data-xxx的形式进行绑定事件的参数传递，在js文件event事件对象中，接收传递过去的值 -->
+      {{item.name}}
+    </view>
+  </scroll-view>
+
+<!-- 右侧菜品列表 -->
+  <scroll-view scroll-y="true" class="food-list">
+    <block wx:if="{{foodList.length > 0}}">
+      <view class="food-item" bind:tap="goToFoodDetail" data-food-id="{{item.id}}" wx:for="{{foodList}}" wx:key="id">
+        <image class="food-image" src="{{item.pic_url}}" mode=""/>
+        <view class="food-info">
+          <view class="food-name">{{item.name}}</view>
+          <view class="food-price">{{item.price}}</view>
+          <text class="food-tags">{{item.tags}}</text>
+          <view class="food-btn-container">
+            <view class="food-btn" catch:tap="showCountPicker" data-food-id="{{item.id}}" data-food-info="{{item}}">加入购物车</view>
+          </view>
+        </view>
+      </view>
+    </block>
+    <view wx:else class="no-data-tip">
+      暂无菜品数据~
+    </view>
+  </scroll-view>
+
+</view>
+
+<!-- 购物车菜单栏 -->
+<view class="cart-bar {{cartList.length > 0 ? '' : 'empty'}}">
+  <view class="cart-icon-container" bindtap="showCartDetail">
+    <view class="cart-icon">
+      <image src="/images/cart.png" mode="aspectFit"></image>
+      <view class="cart-count" wx:if="{{totalCount > 0}}">{{totalCount}}</view>
+    </view>
+  </view>
+  <view class="cart-price" bindtap="showCartDetail">
+    <block wx:if="{{totalCount > 0}}">
+      <text class="price-symbol">¥</text>
+      <text class="price-value">{{totalPrice}}</text>
+    </block>
+    <text wx:else class="cart-empty-text">购物车是空的</text>
+  </view>
+  <view class="cart-submit {{totalCount > 0 ? 'active' : ''}}" bindtap="goToCheckout">
+    去结算
+  </view>
+</view>
+
+<!-- 数量选择弹窗 -->
+<!-- 遮罩层 -->
+<view class="count-picker-mask" wx:if="{{showCountPicker}}" bindtap="hideCountPicker"></view>
+<!-- 弹窗 -->
+<view class="count-picker" wx:if="{{showCountPicker}}">
+  <view class="count-picker-header">
+    <view class="count-picker-food">
+      <image class="count-picker-image" src="{{currentFood.pic_url}}" mode="aspectFill"></image>
+      <view class="count-picker-info">
+        <view class="count-picker-name">{{currentFood.name}}</view>
+        <view class="count-picker-price">¥{{currentFood.price}}</view>
+      </view>
+    </view>
+    <view class="count-picker-close" bindtap="hideCountPicker">×</view>
+  </view>
+  <view class="count-picker-body">
+    <view class="count-picker-title">数量</view>
+    <view class="count-picker-control">
+      <view class="count-btn minus {{count <= 1 ? 'disabled' : ''}}" bindtap="decreaseCount">-</view>
+      <view class="count-number">{{count}}</view>
+      <view class="count-btn plus" bindtap="increaseCount">+</view>
+    </view>
+  </view>
+  <view class="count-picker-footer">
+    <view class="count-picker-confirm" bindtap="confirmAddToCart">加入购物车</view>
+  </view>
+</view>
+
+<!-- 购物车详情 -->
+<view class="cart-detail-mask" wx:if="{{showCartDetail}}" bindtap="hideCartDetail"></view>
+<view class="cart-detail" wx:if="{{showCartDetail}}">
+  <view class="cart-detail-header">
+    <view class="cart-detail-title">购物车</view>
+    <view class="cart-detail-clear" bindtap="clearCart">清空购物车</view>
+  </view>
+  
+  <scroll-view scroll-y="true" class="cart-detail-list">
+    <block wx:if="{{cartList.length > 0}}">
+      <view class="cart-detail-item" wx:for="{{cartList}}" wx:key="food_id">
+        <image class="cart-detail-image" src="{{item.pic_url}}" mode="aspectFill"></image>
+        <view class="cart-detail-info">
+          <view class="cart-detail-name">{{item.name}}</view>
+          <view class="cart-detail-price">¥{{item.price}}</view>
+        </view>
+        <view class="cart-detail-control">
+          <view class="cart-detail-btn minus {{item.count <= 1 ? 'disabled' : ''}}" 
+                catchtap="decreaseCartItem" data-food-id="{{item.food_id}}">-</view>
+          <view class="cart-detail-number">{{item.count}}</view>
+          <view class="cart-detail-btn plus" catchtap="increaseCartItem" data-food-id="{{item.food_id}}">+</view>
+        </view>
+        <view class="cart-detail-delete" catchtap="removeCartItem" data-food-id="{{item.food_id}}">×</view>
+      </view>
+    </block>
+    <view wx:else class="cart-detail-empty">
+      购物车是空的，赶紧选购吧！
+    </view>
+  </scroll-view>
+  
+  <view class="cart-detail-footer">
+    <view class="cart-detail-total">
+      <text>合计：</text>
+      <text class="cart-detail-symbol">¥</text>
+      <text class="cart-detail-value">{{totalPrice}}</text>
+    </view>
+    <view class="cart-detail-checkout {{cartList.length > 0 ? 'active' : ''}}" bindtap="goToCheckout">
+      去结算
+    </view>
+  </view>
+</view>
