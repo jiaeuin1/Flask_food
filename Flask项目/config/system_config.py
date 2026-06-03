@@ -43,5 +43,5 @@ class Config:
     ]
 
     # 微信小程序配置
-    WX_APPID = 'wx795ba5c1ec6c8fcf'
-    WX_SECRET = '7a7c3f478568a851bb64d923e07e038f'
+    WX_APPID = '天冥'
+    WX_SECRET = '天冥'
